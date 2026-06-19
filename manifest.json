@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Ragic Snippet Helper",
+  "version": "1.0.0",
+  "description": "Ragic Workflow 程式碼片段快速查詢工具",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["https://*.ragic.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    },
+    "default_title": "Ragic Snippet Helper"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.ragic.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K",
+        "mac": "Command+Shift+K"
+      },
+      "description": "開啟/關閉 Ragic Snippet 面板"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["snippets.json"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

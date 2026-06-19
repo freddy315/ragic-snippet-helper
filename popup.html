@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Ragic Snippet Helper</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 480px;
+    min-height: 560px;
+    max-height: 640px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    background: #fff;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 10px 12px 8px;
+    border-bottom: 1px solid #e8e8e8;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .logo {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0055cc;
+    letter-spacing: -0.2px;
+  }
+  .logo span { color: #888; font-weight: 400; }
+  .search-wrap { position: relative; flex: 1; }
+  .search-wrap input {
+    width: 100%;
+    height: 28px;
+    padding: 0 8px 0 28px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 12px;
+    outline: none;
+    background: #f7f7f7;
+    color: #1a1a1a;
+  }
+  .search-wrap input:focus {
+    border-color: #0055cc;
+    background: #fff;
+  }
+  .search-icon {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 12px;
+    pointer-events: none;
+  }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+    color: #555;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.1s;
+    white-space: nowrap;
+  }
+  .tab:hover { background: #f0f4ff; color: #0055cc; }
+  .tab.active {
+    background: #e6eeff;
+    color: #0055cc;
+    border-color: #c0d0ff;
+    font-weight: 500;
+  }
+
+  /* ── List ── */
+  .list-wrap {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 0;
+  }
+  .list-wrap::-webkit-scrollbar { width: 5px; }
+  .list-wrap::-webkit-scrollbar-track { background: transparent; }
+  .list-wrap::-webkit-scrollbar-thumb { background: #ddd; border-radius: 99px; }
+
+  .section-label {
+    padding: 6px 12px 3px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    padding: 6px 12px;
+    cursor: pointer;
+    gap: 8px;
+    border-left: 2px solid transparent;
+    transition: background 0.1s;
+  }
+  .item:hover { background: #f5f7ff; border-left-color: #0055cc; }
+  .item.expanded { background: #f0f4ff; border-left-color: #0055cc; }
+
+  .item-info { flex: 1; min-width: 0; }
+  .item-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: #1a1a1a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .item-cat {
+    font-size: 10px;
+    color: #888;
+    margin-top: 1px;
+  }
+
+  .item-copy {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    font-size: 11px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    color: #444;
+    cursor: pointer;
+    transition: all 0.1s;
+    white-space: nowrap;
+  }
+  .item-copy:hover { border-color: #0055cc; color: #0055cc; background: #f0f4ff; }
+  .item-copy.copied { border-color: #22a05a; color: #22a05a; background: #f0fff6; }
+
+  .code-block {
+    display: none;
+    margin: 0 12px 6px;
+    padding: 8px 10px;
+    background: #f8f8f8;
+    border: 1px solid #e8e8e8;
+    border-radius: 5px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #333;
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .code-block.visible { display: block; }
+
+  /* ── Custom Snippets Panel ── */
+  .custom-panel {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+  }
+  .custom-panel.visible { display: flex; }
+  .main-panel { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+  .main-panel.hidden { display: none; }
+
+  .custom-toolbar {
+    padding: 6px 12px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .btn-add {
+    padding: 4px 10px;
+    font-size: 11px;
+    background: #0055cc;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .btn-add:hover { background: #0044aa; }
+  .btn-export, .btn-import {
+    padding: 4px 10px;
+    font-size: 11px;
+    background: #fff;
+    color: #555;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .btn-export:hover, .btn-import:hover { border-color: #0055cc; color: #0055cc; }
+
+  /* ── Add/Edit Form ── */
+  .edit-form {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    background: #fafafa;
+    flex-shrink: 0;
+  }
+  .edit-form.visible { display: flex; }
+  .edit-form input, .edit-form select, .edit-form textarea {
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: inherit;
+    background: #fff;
+    color: #1a1a1a;
+    outline: none;
+  }
+  .edit-form input:focus, .edit-form select:focus, .edit-form textarea:focus {
+    border-color: #0055cc;
+  }
+  .edit-form textarea {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 11px;
+    min-height: 80px;
+    resize: vertical;
+  }
+  .edit-form-row { display: flex; gap: 6px; }
+  .edit-form-row > * { flex: 1; }
+  .edit-actions { display: flex; gap: 6px; justify-content: flex-end; }
+  .btn-save {
+    padding: 4px 12px;
+    font-size: 11px;
+    background: #0055cc;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .btn-cancel {
+    padding: 4px 10px;
+    font-size: 11px;
+    background: #fff;
+    color: #555;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .empty {
+    text-align: center;
+    color: #aaa;
+    font-size: 12px;
+    padding: 32px 16px;
+  }
+
+  .item-del {
+    flex-shrink: 0;
+    padding: 3px 6px;
+    font-size: 11px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: #ccc;
+    cursor: pointer;
+  }
+  .item-del:hover { border-color: #ffaaaa; color: #cc3333; background: #fff5f5; }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 5px 12px;
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .result-count { font-size: 10px; color: #999; }
+  .nav-custom {
+    font-size: 11px;
+    color: #0055cc;
+    cursor: pointer;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  .nav-custom:hover { color: #003388; }
+
+  .highlight { background: #fff3b0; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">Ragic <span>Snippet Helper</span></div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search" placeholder="搜尋 API 或關鍵字..." autofocus>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="main-panel" id="mainPanel">
+  <div class="list-wrap" id="list"></div>
+</div>
+
+<div class="custom-panel" id="customPanel">
+  <div class="custom-toolbar">
+    <button class="btn-add" id="btnAdd">＋ 新增片段</button>
+    <button class="btn-export" id="btnExport">匯出 JSON</button>
+    <label class="btn-import" for="importFile">匯入 JSON</label>
+    <input type="file" id="importFile" accept=".json" style="display:none">
+  </div>
+  <div class="edit-form" id="editForm">
+    <div class="edit-form-row">
+      <input type="text" id="efTitle" placeholder="片段名稱（必填）">
+      <select id="efCat">
+        <option value="custom">自訂</option>
+        <option value="db">db</option>
+        <option value="query">query</option>
+        <option value="entry">entry</option>
+        <option value="subtable">subtable</option>
+        <option value="param">param</option>
+        <option value="response">response</option>
+        <option value="mailer">mailer</option>
+        <option value="util">util</option>
+        <option value="log">log</option>
+        <option value="patterns">patterns</option>
+      </select>
+    </div>
+    <textarea id="efCode" placeholder="貼上程式碼..."></textarea>
+    <div class="edit-actions">
+      <button class="btn-cancel" id="btnCancelEdit">取消</button>
+      <button class="btn-save" id="btnSaveEdit">儲存</button>
+    </div>
+  </div>
+  <div class="list-wrap" id="customList"></div>
+</div>
+
+<div class="footer">
+  <span class="result-count" id="resultCount"></span>
+  <button class="nav-custom" id="navCustom">自訂片段 →</button>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,819 @@
+[
+  {
+    "id": "db-getAPIQuery-path",
+    "title": "getAPIQuery(path) — 取得指定表單",
+    "category": "db",
+    "tags": ["query", "getAPIQuery", "db"],
+    "code": "var query = db.getAPIQuery(\"/path/sheetIndex\");"
+  },
+  {
+    "id": "db-getAPIQuery-current",
+    "title": "getAPIQuery() — 取得目前表單",
+    "category": "db",
+    "tags": ["query", "getAPIQuery", "db", "current"],
+    "code": "var query = db.getAPIQuery();"
+  },
+  {
+    "id": "db-getAPIQuery-path-index",
+    "title": "getAPIQuery(path, sheetIndex) — 多層路徑",
+    "category": "db",
+    "tags": ["query", "getAPIQuery", "db", "sheetIndex"],
+    "code": "var query = db.getAPIQuery(\"/sales/orders\", 1);"
+  },
+  {
+    "id": "db-recalculateAll",
+    "title": "recalculateAll() — 重新計算所有記錄公式",
+    "category": "db",
+    "tags": ["recalculate", "recalculateAll", "formula", "db"],
+    "code": "db.recalculateAll(\"/path/1\");"
+  },
+  {
+    "id": "db-recalculateAll-fields",
+    "title": "recalculateAll(fieldId...) — 重新計算特定欄位",
+    "category": "db",
+    "tags": ["recalculate", "recalculateAll", "formula", "fieldId", "db"],
+    "code": "db.recalculateAll(\"/path/1\", 1000005, 1000006);"
+  },
+  {
+    "id": "db-loadLinkAndLoadAll",
+    "title": "loadLinkAndLoadAll() — 同步所有連結載入",
+    "category": "db",
+    "tags": ["loadLinkAndLoadAll", "link", "load", "db"],
+    "code": "db.loadLinkAndLoadAll(\"/path/1\");"
+  },
+  {
+    "id": "db-deleteOldRecords",
+    "title": "deleteOldRecords() — 刪除舊記錄",
+    "category": "db",
+    "tags": ["deleteOldRecords", "delete", "db"],
+    "code": "db.deleteOldRecords(\"/logs/1\", 90); // 刪除超過 90 天的記錄"
+  },
+  {
+    "id": "db-getApname",
+    "title": "getApname() — 取得帳號名稱",
+    "category": "db",
+    "tags": ["getApname", "apname", "account", "db"],
+    "code": "var apname = db.getApname();"
+  },
+
+  {
+    "id": "query-getAPIResult",
+    "title": "getAPIResult() — 取得第一筆符合記錄",
+    "category": "query",
+    "tags": ["getAPIResult", "query", "single"],
+    "code": "var entry = query.getAPIResult();"
+  },
+  {
+    "id": "query-getAPIEntry",
+    "title": "getAPIEntry(recordId) — 依 ID 取得記錄",
+    "category": "query",
+    "tags": ["getAPIEntry", "query", "recordId"],
+    "code": "var entry = query.getAPIEntry(recordId);"
+  },
+  {
+    "id": "query-getAPIResultsFull",
+    "title": "getAPIResultsFull() — 多筆記錄迭代器",
+    "category": "query",
+    "tags": ["getAPIResultsFull", "query", "iterator", "loop"],
+    "code": "var results = query.getAPIResultsFull();\nwhile (results.hasNext()) {\n  var entry = results.next();\n  // 處理 entry\n}"
+  },
+  {
+    "id": "query-getAPIResultList",
+    "title": "getAPIResultList() — 多筆記錄陣列",
+    "category": "query",
+    "tags": ["getAPIResultList", "query", "array", "list"],
+    "code": "var entries = query.getAPIResultList();\nfor (var i = 0; i < entries.length; i++) {\n  var entry = entries[i];\n}"
+  },
+  {
+    "id": "query-addFilter",
+    "title": "addFilter() — 新增篩選條件",
+    "category": "query",
+    "tags": ["addFilter", "filter", "query"],
+    "code": "query.addFilter(1000001, \"=\", \"value\");\n// 運算子: = > >= < <= like regex"
+  },
+  {
+    "id": "query-insertAPIEntry",
+    "title": "insertAPIEntry() — 建立新記錄",
+    "category": "query",
+    "tags": ["insertAPIEntry", "insert", "create", "new", "query"],
+    "code": "var entry = query.insertAPIEntry();\nentry.setFieldValue(1000001, \"value\");\nentry.save();"
+  },
+  {
+    "id": "query-deleteEntry",
+    "title": "deleteEntry() — 永久刪除記錄",
+    "category": "query",
+    "tags": ["deleteEntry", "delete", "query"],
+    "code": "query.deleteEntry(nodeId);"
+  },
+  {
+    "id": "query-deleteEntryToRecycleBin",
+    "title": "deleteEntryToRecycleBin() — 移至資源回收筒",
+    "category": "query",
+    "tags": ["deleteEntryToRecycleBin", "delete", "recycle", "query"],
+    "code": "query.deleteEntryToRecycleBin(nodeId);"
+  },
+  {
+    "id": "query-setOrder",
+    "title": "setOrder() — 排序",
+    "category": "query",
+    "tags": ["setOrder", "order", "sort", "query"],
+    "code": "query.setOrder(1000001, 1); // 1=升冪 2=降冪 3=次要升冪 4=次要降冪"
+  },
+  {
+    "id": "query-setLimitSize",
+    "title": "setLimitSize() — 限制筆數",
+    "category": "query",
+    "tags": ["setLimitSize", "limit", "size", "query"],
+    "code": "query.setLimitSize(100);"
+  },
+  {
+    "id": "query-setLimitFrom",
+    "title": "setLimitFrom() — 分頁偏移",
+    "category": "query",
+    "tags": ["setLimitFrom", "limit", "offset", "pagination", "query"],
+    "code": "query.setLimitFrom(100); // 跳過前 100 筆"
+  },
+  {
+    "id": "query-setUpdateMode",
+    "title": "setUpdateMode() — 更新模式（忽略欄位遮罩）",
+    "category": "query",
+    "tags": ["setUpdateMode", "update", "mask", "query"],
+    "code": "query.setUpdateMode();\nvar entry = query.getAPIEntry(recordId);"
+  },
+  {
+    "id": "query-setFullTextSearch",
+    "title": "setFullTextSearch() — 全文搜尋",
+    "category": "query",
+    "tags": ["setFullTextSearch", "search", "fulltext", "query"],
+    "code": "query.setFullTextSearch(\"關鍵字\");"
+  },
+  {
+    "id": "query-setIfIncludeInfo",
+    "title": "setIfIncludeInfo() — 包含記錄中繼資料",
+    "category": "query",
+    "tags": ["setIfIncludeInfo", "info", "metadata", "query"],
+    "code": "query.setIfIncludeInfo(true);\nvar entry = query.getAPIEntry(recordId);\nvar createDate = entry.getFieldValue(\"_create_date\");\nvar createUser = entry.getFieldValue(\"_create_user\");"
+  },
+  {
+    "id": "query-setIfIgnoreFixedFilter",
+    "title": "setIfIgnoreFixedFilter() — 忽略固定篩選",
+    "category": "query",
+    "tags": ["setIfIgnoreFixedFilter", "filter", "ignore", "query"],
+    "code": "query.setIfIgnoreFixedFilter(true);"
+  },
+  {
+    "id": "query-getFieldIdByName",
+    "title": "getFieldIdByName() — 依名稱查欄位 ID",
+    "category": "query",
+    "tags": ["getFieldIdByName", "fieldId", "name", "query"],
+    "code": "var fieldId = query.getFieldIdByName(\"客戶名稱\");"
+  },
+
+  {
+    "id": "entry-getRootNodeId",
+    "title": "getRootNodeId() — 取得記錄 ID",
+    "category": "entry",
+    "tags": ["getRootNodeId", "recordId", "nodeId", "entry"],
+    "code": "var recordId = entry.getRootNodeId();"
+  },
+  {
+    "id": "entry-getFieldValue",
+    "title": "getFieldValue() — 取得欄位值",
+    "category": "entry",
+    "tags": ["getFieldValue", "field", "value", "entry"],
+    "code": "var value = entry.getFieldValue(1000001);"
+  },
+  {
+    "id": "entry-getFieldValueByName",
+    "title": "getFieldValueByName() — 依名稱取得欄位值",
+    "category": "entry",
+    "tags": ["getFieldValueByName", "field", "name", "entry"],
+    "code": "var value = entry.getFieldValueByName(\"客戶名稱\");"
+  },
+  {
+    "id": "entry-getFieldValues",
+    "title": "getFieldValues() — 多選欄位值陣列",
+    "category": "entry",
+    "tags": ["getFieldValues", "multiselect", "array", "entry"],
+    "code": "var values = entry.getFieldValues(1000003);"
+  },
+  {
+    "id": "entry-setFieldValue",
+    "title": "setFieldValue() — 設定欄位值",
+    "category": "entry",
+    "tags": ["setFieldValue", "set", "field", "value", "entry"],
+    "code": "entry.setFieldValue(1000001, \"新值\");"
+  },
+  {
+    "id": "entry-setFieldValue-append",
+    "title": "setFieldValue(append) — 附加至多選欄位",
+    "category": "entry",
+    "tags": ["setFieldValue", "append", "multiselect", "entry"],
+    "code": "entry.setFieldValue(1000003, \"新標籤\", true); // true = 附加"
+  },
+  {
+    "id": "entry-setFieldValueByName",
+    "title": "setFieldValueByName() — 依名稱設定欄位值",
+    "category": "entry",
+    "tags": ["setFieldValueByName", "set", "name", "entry"],
+    "code": "entry.setFieldValueByName(\"狀態\", \"已完成\");"
+  },
+  {
+    "id": "entry-removeFieldValue",
+    "title": "removeFieldValue() — 移除多選欄位值",
+    "category": "entry",
+    "tags": ["removeFieldValue", "remove", "multiselect", "entry"],
+    "code": "entry.removeFieldValue(1000003, \"要移除的值\");"
+  },
+  {
+    "id": "entry-save",
+    "title": "save() — 儲存記錄",
+    "category": "entry",
+    "tags": ["save", "entry"],
+    "code": "entry.save(); // 預設不觸發 workflow"
+  },
+  {
+    "id": "entry-save-workflow",
+    "title": "save() — 儲存並觸發 workflow",
+    "category": "entry",
+    "tags": ["save", "setIfExecuteWorkflow", "workflow", "entry"],
+    "code": "entry.setIfExecuteWorkflow(true);\nentry.save();"
+  },
+  {
+    "id": "entry-recalculateAllFormulas",
+    "title": "recalculateAllFormulas() — 重新計算所有公式",
+    "category": "entry",
+    "tags": ["recalculateAllFormulas", "recalculate", "formula", "entry"],
+    "code": "entry.recalculateAllFormulas();"
+  },
+  {
+    "id": "entry-recalculateFormula",
+    "title": "recalculateFormula() — 重新計算特定公式欄位",
+    "category": "entry",
+    "tags": ["recalculateFormula", "recalculate", "formula", "fieldId", "entry"],
+    "code": "entry.recalculateFormula(1000005);"
+  },
+  {
+    "id": "entry-lock",
+    "title": "lock() / unlock() / isLocked()",
+    "category": "entry",
+    "tags": ["lock", "unlock", "isLocked", "entry"],
+    "code": "entry.lock();\nentry.unlock();\nvar locked = entry.isLocked();"
+  },
+  {
+    "id": "entry-setFieldFile",
+    "title": "setFieldFile() — 上傳檔案至欄位",
+    "category": "entry",
+    "tags": ["setFieldFile", "file", "upload", "entry"],
+    "code": "entry.setFieldFile(1000005, \"report.txt\", fileContent);\n// 附加模式：\nentry.setFieldFile(1000005, \"extra.txt\", fileContent, true);"
+  },
+  {
+    "id": "entry-loadAllLinkAndLoad",
+    "title": "loadAllLinkAndLoad() — 載入所有連結載入欄位",
+    "category": "entry",
+    "tags": ["loadAllLinkAndLoad", "link", "load", "entry"],
+    "code": "entry.loadAllLinkAndLoad();"
+  },
+  {
+    "id": "entry-loadLinkAndLoad",
+    "title": "loadLinkAndLoad() — 載入特定連結欄位",
+    "category": "entry",
+    "tags": ["loadLinkAndLoad", "link", "load", "entry"],
+    "code": "entry.loadLinkAndLoad(1000010);"
+  },
+  {
+    "id": "entry-setSendNotification",
+    "title": "setSendNotification() — 控制通知",
+    "category": "entry",
+    "tags": ["setSendNotification", "notification", "entry"],
+    "code": "entry.setSendNotification(true);"
+  },
+  {
+    "id": "entry-setIgnoreEmptyCheck",
+    "title": "setIgnoreEmptyCheck() — 跳過必填驗證",
+    "category": "entry",
+    "tags": ["setIgnoreEmptyCheck", "validation", "required", "entry"],
+    "code": "entry.setIgnoreEmptyCheck(true);"
+  },
+  {
+    "id": "entry-setCreateHistory",
+    "title": "setCreateHistory() — 控制歷史記錄",
+    "category": "entry",
+    "tags": ["setCreateHistory", "history", "audit", "entry"],
+    "code": "entry.setCreateHistory(false); // 停用此次儲存的稽核紀錄"
+  },
+  {
+    "id": "entry-getFieldValueFormatted",
+    "title": "getFieldValueFormatted() — 取得格式化顯示值",
+    "category": "entry",
+    "tags": ["getFieldValueFormatted", "formatted", "display", "entry"],
+    "code": "var formatted = entry.getFieldValueFormatted(1000001);"
+  },
+  {
+    "id": "entry-getOriginalCreateUser",
+    "title": "getOriginalCreateUser() — 取得建立者 email",
+    "category": "entry",
+    "tags": ["getOriginalCreateUser", "creator", "user", "entry"],
+    "code": "query.setIfIncludeInfo(true);\nvar entry = query.getAPIEntry(recordId);\nvar creator = entry.getOriginalCreateUser();"
+  },
+
+  {
+    "id": "subtable-getSubtableSize",
+    "title": "getSubtableSize() — 取得子表格列數",
+    "category": "subtable",
+    "tags": ["getSubtableSize", "subtable", "size", "count"],
+    "code": "var count = entry.getSubtableSize(subtableId);"
+  },
+  {
+    "id": "subtable-getSubtableFieldValue",
+    "title": "getSubtableFieldValue() — 讀取子表格欄位值",
+    "category": "subtable",
+    "tags": ["getSubtableFieldValue", "subtable", "get", "value"],
+    "code": "var value = entry.getSubtableFieldValue(subtableId, rowIndex, \"fieldId\");"
+  },
+  {
+    "id": "subtable-getSubtableRootNodeId",
+    "title": "getSubtableRootNodeId() — 取得子表格列 ID",
+    "category": "subtable",
+    "tags": ["getSubtableRootNodeId", "subtable", "rowId", "nodeId"],
+    "code": "var rowId = entry.getSubtableRootNodeId(subtableId, rowIndex);"
+  },
+  {
+    "id": "subtable-setSubtableFieldValue",
+    "title": "setSubtableFieldValue() — 設定子表格欄位值",
+    "category": "subtable",
+    "tags": ["setSubtableFieldValue", "subtable", "set", "value"],
+    "code": "var rowId = entry.getSubtableRootNodeId(subtableId, rowIndex);\nentry.setSubtableFieldValue(fieldId, rowId, \"new value\");"
+  },
+  {
+    "id": "subtable-addRow",
+    "title": "新增子表格列（負數 ID）",
+    "category": "subtable",
+    "tags": ["subtable", "add", "insert", "row", "negative"],
+    "code": "// 用負數 ID 新增列，同一負數 = 同一新列\nentry.setSubtableFieldValue(1000101, -100, \"value1\");\nentry.setSubtableFieldValue(1000102, -100, \"value2\");"
+  },
+  {
+    "id": "subtable-loop",
+    "title": "遍歷子表格所有列",
+    "category": "subtable",
+    "tags": ["subtable", "loop", "iterate", "for"],
+    "code": "var count = entry.getSubtableSize(subtableId);\nfor (var i = 0; i < count; i++) {\n  var value = entry.getSubtableFieldValue(subtableId, i, \"fieldId\");\n  var rowId = entry.getSubtableRootNodeId(subtableId, i);\n  // 處理每列\n}"
+  },
+  {
+    "id": "subtable-deleteRow",
+    "title": "deleteSubtableRow() — 刪除子表格列",
+    "category": "subtable",
+    "tags": ["deleteSubtableRow", "subtable", "delete", "row"],
+    "code": "entry.deleteSubtableRow(subtableId, rowId); // 依 node ID\nentry.deleteSubtableRowByRowNumber(subtableId, 0); // 依索引\nentry.deleteSubtableRowAll(subtableId); // 全部刪除"
+  },
+  {
+    "id": "subtable-setSubtableFieldFile",
+    "title": "setSubtableFieldFile() — 子表格檔案上傳",
+    "category": "subtable",
+    "tags": ["setSubtableFieldFile", "subtable", "file", "upload"],
+    "code": "entry.setSubtableFieldFile(fieldId, rowId, \"file.txt\", content);"
+  },
+
+  {
+    "id": "param-getNewValue",
+    "title": "getNewValue() — 取得提交的新值",
+    "category": "param",
+    "tags": ["getNewValue", "param", "pre", "post", "new"],
+    "code": "var newValue = param.getNewValue(1000001);"
+  },
+  {
+    "id": "param-getOldValue",
+    "title": "getOldValue() — 取得舊值",
+    "category": "param",
+    "tags": ["getOldValue", "param", "pre", "old"],
+    "code": "var oldValue = param.getOldValue(1000001);"
+  },
+  {
+    "id": "param-getNewValues",
+    "title": "getNewValues() — 多選欄位新值",
+    "category": "param",
+    "tags": ["getNewValues", "param", "multiselect", "new"],
+    "code": "var newValues = param.getNewValues(1000003);\nif (newValues) {\n  for (var i = 0; i < newValues.size(); i++) {\n    var val = newValues[i];\n  }\n}"
+  },
+  {
+    "id": "param-getUpdatedEntry",
+    "title": "getUpdatedEntry() — 取得已儲存的 entry（Post）",
+    "category": "param",
+    "tags": ["getUpdatedEntry", "getEntry", "param", "post"],
+    "code": "var entry = param.getUpdatedEntry(); // 或 param.getEntry()"
+  },
+  {
+    "id": "param-isCreateNew",
+    "title": "isCreateNew() — 判斷是否新增記錄",
+    "category": "param",
+    "tags": ["isCreateNew", "param", "create", "new"],
+    "code": "if (param.isCreateNew()) {\n  // 新建記錄\n} else {\n  // 編輯記錄\n}"
+  },
+  {
+    "id": "param-getRootNodeId",
+    "title": "getRootNodeId() — 取得記錄 ID",
+    "category": "param",
+    "tags": ["getRootNodeId", "param", "recordId", "nodeId"],
+    "code": "var recordId = param.getRootNodeId();"
+  },
+  {
+    "id": "param-getNewNodeId",
+    "title": "getNewNodeId() — 取得新值 node ID",
+    "category": "param",
+    "tags": ["getNewNodeId", "param", "nodeId"],
+    "code": "var nodeId = param.getNewNodeId(keyFieldId);"
+  },
+  {
+    "id": "param-getOperationType",
+    "title": "getOperationType() — 取得操作類型",
+    "category": "param",
+    "tags": ["getOperationType", "param", "operation", "type"],
+    "code": "var opType = param.getOperationType(1000001);\n// 回傳: \"I\"(新增) \"M\"(修改) \"L\"(連結)"
+  },
+  {
+    "id": "param-getSubtableEntry",
+    "title": "getSubtableEntry() — 子表格變更參數",
+    "category": "param",
+    "tags": ["getSubtableEntry", "param", "subtable"],
+    "code": "var rows = param.getSubtableEntry(subtableId);\nfor (var i = 0; i < rows.size(); i++) {\n  var qty = rows[i].getNewValue(1000101);\n}"
+  },
+
+  {
+    "id": "response-setStatus-success",
+    "title": "setStatus(SUCCESS) — 成功",
+    "category": "response",
+    "tags": ["setStatus", "SUCCESS", "response"],
+    "code": "response.setStatus(\"SUCCESS\");\nresponse.setMessage(\"操作成功！\");"
+  },
+  {
+    "id": "response-setStatus-invalid",
+    "title": "setStatus(INVALID) — 驗證失敗（阻止儲存）",
+    "category": "response",
+    "tags": ["setStatus", "INVALID", "validation", "response", "pre"],
+    "code": "response.setStatus(\"INVALID\");\nresponse.setMessage(\"驗證失敗：請檢查欄位值\");"
+  },
+  {
+    "id": "response-setStatus-warn",
+    "title": "setStatus(WARN) — 警告",
+    "category": "response",
+    "tags": ["setStatus", "WARN", "warning", "response"],
+    "code": "response.setStatus(\"WARN\");\nresponse.setMessage(\"注意：部分欄位未完成\");"
+  },
+  {
+    "id": "response-setStatus-error",
+    "title": "setStatus(ERROR) — 錯誤（阻止儲存）",
+    "category": "response",
+    "tags": ["setStatus", "ERROR", "response"],
+    "code": "response.setStatus(\"ERROR\");\nresponse.setMessage(\"發生錯誤\");"
+  },
+  {
+    "id": "response-setOpenURL",
+    "title": "setOpenURL() — 完成後導向 URL",
+    "category": "response",
+    "tags": ["setOpenURL", "redirect", "url", "response"],
+    "code": "response.setOpenURL(\"https://www.example.com/result\");\nresponse.setOpenURLInNewTab(true);"
+  },
+  {
+    "id": "response-getRootNodeId",
+    "title": "getRootNodeId() — 取得操作後記錄 ID",
+    "category": "response",
+    "tags": ["getRootNodeId", "recordId", "response"],
+    "code": "var newId = response.getRootNodeId();"
+  },
+
+  {
+    "id": "mailer-compose-send",
+    "title": "compose() + send() — 完整寄信",
+    "category": "mailer",
+    "tags": ["compose", "send", "mail", "email", "mailer"],
+    "code": "mailer.compose(\n  \"recipient@example.com\",\n  null,\n  \"sender@example.com\",\n  \"寄件者名稱\",\n  \"郵件主旨\",\n  \"<p>HTML 內容</p>\"\n);\nmailer.send();"
+  },
+  {
+    "id": "mailer-sendMail",
+    "title": "sendMail() — 快速寄信（一行）",
+    "category": "mailer",
+    "tags": ["sendMail", "mail", "email", "quick", "mailer"],
+    "code": "mailer.sendMail(\"recipient@example.com\", \"主旨\", \"<p>內容</p>\");"
+  },
+  {
+    "id": "mailer-sendMail-attachment",
+    "title": "sendMail(attachmentURL) — 寄信含附件",
+    "category": "mailer",
+    "tags": ["sendMail", "attach", "attachment", "mail", "mailer"],
+    "code": "mailer.sendMail(\"to@example.com\", \"主旨\", \"<p>內容</p>\", attachmentURL);"
+  },
+  {
+    "id": "mailer-attach",
+    "title": "attach() — 附加檔案",
+    "category": "mailer",
+    "tags": ["attach", "attachment", "file", "mailer"],
+    "code": "mailer.compose(to, null, from, fromName, subject, content);\nmailer.attach(\"https://...\");\nmailer.send();"
+  },
+  {
+    "id": "mailer-setBcc",
+    "title": "setBcc() — 密件副本",
+    "category": "mailer",
+    "tags": ["setBcc", "bcc", "mail", "mailer"],
+    "code": "mailer.setBcc(\"bcc@example.com\");"
+  },
+  {
+    "id": "mailer-setSendRaw",
+    "title": "setSendRaw() — 不使用 Ragic 範本",
+    "category": "mailer",
+    "tags": ["setSendRaw", "raw", "html", "mailer"],
+    "code": "mailer.setSendRaw(true);"
+  },
+  {
+    "id": "mailer-sendAppNotification",
+    "title": "sendAppNotification() — 推播通知",
+    "category": "mailer",
+    "tags": ["sendAppNotification", "push", "notification", "app", "mailer"],
+    "code": "mailer.sendAppNotification(email, \"通知訊息\");\n// 附帶連結到記錄：\nmailer.sendAppNotification(email, \"通知訊息\", \"/path/1\", nodeId);"
+  },
+  {
+    "id": "mailer-quota",
+    "title": "getCurrentEmailCount() / getEmailQuota() — 查詢額度",
+    "category": "mailer",
+    "tags": ["getCurrentEmailCount", "getEmailQuota", "quota", "mailer"],
+    "code": "var sent = mailer.getCurrentEmailCount();\nvar quota = mailer.getEmailQuota();\nlog.info(\"Email 使用量: \" + sent + \"/\" + quota);"
+  },
+
+  {
+    "id": "util-getURL",
+    "title": "getURL() — HTTP GET 請求",
+    "category": "util",
+    "tags": ["getURL", "http", "get", "request", "util"],
+    "code": "var result = util.getURL(\"https://api.example.com/data\");\nvar data = JSON.parse(result);"
+  },
+  {
+    "id": "util-postURL",
+    "title": "postURL() — HTTP POST 請求",
+    "category": "util",
+    "tags": ["postURL", "http", "post", "request", "util"],
+    "code": "util.setHeader(\"Content-Type\", \"application/json\");\nvar payload = JSON.stringify({ key: \"value\" });\nvar result = util.postURL(\"https://api.example.com/endpoint\", payload);"
+  },
+  {
+    "id": "util-putURL",
+    "title": "putURL() — HTTP PUT 請求",
+    "category": "util",
+    "tags": ["putURL", "http", "put", "request", "util"],
+    "code": "var result = util.putURL(\"https://api.example.com/resource\", body);"
+  },
+  {
+    "id": "util-deleteURL",
+    "title": "deleteURL() — HTTP DELETE 請求",
+    "category": "util",
+    "tags": ["deleteURL", "http", "delete", "request", "util"],
+    "code": "var result = util.deleteURL(\"https://api.example.com/resource/1\");"
+  },
+  {
+    "id": "util-setHeader",
+    "title": "setHeader() — 設定請求標頭",
+    "category": "util",
+    "tags": ["setHeader", "header", "authorization", "util"],
+    "code": "util.setHeader(\"Authorization\", \"Bearer YOUR_TOKEN\");\nutil.setHeader(\"Content-Type\", \"application/json\");"
+  },
+  {
+    "id": "util-removeHeader",
+    "title": "removeHeader() — 移除請求標頭",
+    "category": "util",
+    "tags": ["removeHeader", "header", "util"],
+    "code": "util.removeHeader(\"Authorization\");"
+  },
+  {
+    "id": "util-downloadFile",
+    "title": "downloadFile() — 下載外部檔案",
+    "category": "util",
+    "tags": ["downloadFile", "download", "file", "util"],
+    "code": "var fileName = util.downloadFile(\"https://external.com/file.pdf\");\nentry.setFieldValue(fileUploadFieldId, fileName);"
+  },
+
+  {
+    "id": "log-info",
+    "title": "log.info() — 記錄資訊訊息",
+    "category": "log",
+    "tags": ["info", "log"],
+    "code": "log.info(\"訊息內容\");"
+  },
+  {
+    "id": "log-warn",
+    "title": "log.warn() — 記錄警告訊息",
+    "category": "log",
+    "tags": ["warn", "warning", "log"],
+    "code": "log.warn(\"警告訊息\");"
+  },
+  {
+    "id": "log-error",
+    "title": "log.error() — 記錄錯誤訊息",
+    "category": "log",
+    "tags": ["error", "log"],
+    "code": "log.error(\"錯誤訊息\");"
+  },
+  {
+    "id": "log-debug",
+    "title": "log.debug() — 記錄除錯訊息",
+    "category": "log",
+    "tags": ["debug", "log"],
+    "code": "log.debug(\"除錯訊息\");"
+  },
+  {
+    "id": "log-setToConsole",
+    "title": "log.setToConsole() — 在 UI 顯示主控台",
+    "category": "log",
+    "tags": ["setToConsole", "console", "debug", "log"],
+    "code": "log.setToConsole(true);\nlog.println(\"在主控台顯示\");"
+  },
+
+  {
+    "id": "user-getEmail",
+    "title": "user.getEmail() — 取得使用者 Email",
+    "category": "user",
+    "tags": ["getEmail", "email", "user"],
+    "code": "var email = user.getEmail();"
+  },
+  {
+    "id": "user-getUserName",
+    "title": "user.getUserName() — 取得使用者名稱",
+    "category": "user",
+    "tags": ["getUserName", "name", "user"],
+    "code": "var name = user.getUserName();"
+  },
+  {
+    "id": "user-isInGroup",
+    "title": "user.isInGroup() — 檢查群組",
+    "category": "user",
+    "tags": ["isInGroup", "group", "permission", "user"],
+    "code": "if (user.isInGroup(\"經理\")) {\n  // 有權限\n}"
+  },
+  {
+    "id": "user-getGroups",
+    "title": "user.getGroups() — 取得所有群組",
+    "category": "user",
+    "tags": ["getGroups", "groups", "user"],
+    "code": "var groups = user.getGroups();\nfor (var i = 0; i < groups.size(); i++) {\n  log.info(groups[i]);\n}"
+  },
+  {
+    "id": "user-isIdentifiable",
+    "title": "user.isIdentifiable() — 非訪客判斷",
+    "category": "user",
+    "tags": ["isIdentifiable", "guest", "anonymous", "user"],
+    "code": "if (!user.isIdentifiable()) {\n  response.setStatus(\"INVALID\");\n  response.setMessage(\"請先登入\");\n}"
+  },
+
+  {
+    "id": "approval-create",
+    "title": "approval.create() — 建立簽核",
+    "category": "approval",
+    "tags": ["create", "approval", "signers"],
+    "code": "var signers = [\n  { stepIndex: 0, approver: \"manager@example.com\", stepName: \"主管\" },\n  { stepIndex: 1, approver: \"hr@example.com\", stepName: \"人資\" }\n];\napproval.create(JSON.stringify(signers));"
+  },
+  {
+    "id": "approval-cancel",
+    "title": "approval.cancel() — 取消簽核",
+    "category": "approval",
+    "tags": ["cancel", "approval"],
+    "code": "approval.cancel();"
+  },
+  {
+    "id": "approval-special",
+    "title": "approval 特殊簽核者（直屬主管）",
+    "category": "approval",
+    "tags": ["approval", "DS", "SS", "DSL", "manager"],
+    "code": "// $DS=直屬主管 $SS=主管的主管 $DSL=前一位簽核者的主管\nvar signers = [\n  { stepIndex: \"0\", approver: \"$DS\", stepName: \"\" }\n];\napproval.create(JSON.stringify(signers));"
+  },
+  {
+    "id": "approvalParam-getAction",
+    "title": "approvalParam.getApprovalAction() — 取得簽核動作",
+    "category": "approval",
+    "tags": ["getApprovalAction", "approvalParam", "action"],
+    "code": "var action = approvalParam.getApprovalAction();\nvar recordId = approvalParam.getEntryRootNodeId();\n// action: CREATE / FINISH / REJECT / CANCEL"
+  },
+
+  {
+    "id": "account-getApname",
+    "title": "account.getApname() — 取得帳號名稱",
+    "category": "account",
+    "tags": ["getApname", "apname", "account"],
+    "code": "var apname = account.getApname();"
+  },
+  {
+    "id": "account-getUserName",
+    "title": "account.getUserName(email) — 依 email 取得顯示名稱",
+    "category": "account",
+    "tags": ["getUserName", "email", "name", "account"],
+    "code": "var name = account.getUserName(\"user@example.com\");"
+  },
+  {
+    "id": "account-getSheetPathByName",
+    "title": "account.getSheetPathByName() — 依名稱取得表單路徑",
+    "category": "account",
+    "tags": ["getSheetPathByName", "path", "sheet", "account"],
+    "code": "var path = account.getSheetPathByName(\"訂單管理\");"
+  },
+  {
+    "id": "account-getTimeZoneOffset",
+    "title": "account.getTimeZoneOffsetInHours() — 取得時區偏移",
+    "category": "account",
+    "tags": ["getTimeZoneOffset", "timezone", "account"],
+    "code": "var tzOffset = account.getTimeZoneOffsetInHours();"
+  },
+
+  {
+    "id": "pattern-get-single",
+    "title": "Pattern：取得單筆記錄",
+    "category": "patterns",
+    "tags": ["pattern", "get", "single", "record"],
+    "code": "var query = db.getAPIQuery(\"/path/1\");\nvar entry = query.getAPIEntry(recordId);\nif (entry != null) {\n  var value = entry.getFieldValue(1000001);\n}"
+  },
+  {
+    "id": "pattern-query-filter",
+    "title": "Pattern：篩選查詢多筆記錄",
+    "category": "patterns",
+    "tags": ["pattern", "filter", "query", "loop"],
+    "code": "var query = db.getAPIQuery(\"/path/1\");\nquery.addFilter(1000001, \"=\", \"條件值\");\nvar results = query.getAPIResultsFull();\nwhile (results.hasNext()) {\n  var entry = results.next();\n  // 處理每筆記錄\n}"
+  },
+  {
+    "id": "pattern-update-record",
+    "title": "Pattern：更新記錄",
+    "category": "patterns",
+    "tags": ["pattern", "update", "set", "save"],
+    "code": "var query = db.getAPIQuery(\"/path/1\");\nquery.setUpdateMode();\nvar entry = query.getAPIEntry(recordId);\nentry.setFieldValue(1000001, \"新值\");\nentry.save();"
+  },
+  {
+    "id": "pattern-create-record",
+    "title": "Pattern：建立新記錄",
+    "category": "patterns",
+    "tags": ["pattern", "create", "insert", "new"],
+    "code": "var query = db.getAPIQuery(\"/path/1\");\nvar entry = query.insertAPIEntry();\nentry.setFieldValue(1000001, \"值1\");\nentry.setFieldValue(1000002, \"值2\");\nentry.save();\nvar newId = entry.getRootNodeId();"
+  },
+  {
+    "id": "pattern-pre-validate",
+    "title": "Pattern：Pre workflow 驗證",
+    "category": "patterns",
+    "tags": ["pattern", "pre", "validate", "invalid"],
+    "code": "var newValue = param.getNewValue(1000001);\nif (!newValue || newValue === \"\") {\n  response.setStatus(\"INVALID\");\n  response.setMessage(\"欄位不能為空\");\n}"
+  },
+  {
+    "id": "pattern-post-update-related",
+    "title": "Pattern：Post workflow 更新關聯記錄",
+    "category": "patterns",
+    "tags": ["pattern", "post", "update", "related"],
+    "code": "var entry = param.getUpdatedEntry();\nvar recordId = entry.getRootNodeId();\nvar value = entry.getFieldValue(1000001);\n\nvar relQuery = db.getAPIQuery(\"/related/1\");\nrelQuery.addFilter(1000010, \"=\", value);\nvar relEntry = relQuery.getAPIResult();\nif (relEntry != null) {\n  relEntry.setFieldValue(1000011, \"已更新\");\n  relEntry.save();\n}"
+  },
+  {
+    "id": "pattern-send-email",
+    "title": "Pattern：寄信通知",
+    "category": "patterns",
+    "tags": ["pattern", "email", "notify", "mail"],
+    "code": "var entry = param.getUpdatedEntry();\nvar toEmail = entry.getFieldValue(1000002);\nvar subject = \"通知：記錄已更新\";\nvar content = \"<p>您的記錄已於 \" + new Date() + \" 更新。</p>\";\nmailer.sendMail(toEmail, subject, content);"
+  },
+  {
+    "id": "pattern-http-api",
+    "title": "Pattern：呼叫外部 API",
+    "category": "patterns",
+    "tags": ["pattern", "http", "api", "external", "post"],
+    "code": "util.setHeader(\"Content-Type\", \"application/json\");\nutil.setHeader(\"Authorization\", \"Bearer TOKEN\");\nvar payload = JSON.stringify({\n  key: \"value\"\n});\nvar result = util.postURL(\"https://api.example.com/endpoint\", payload);\nvar data = JSON.parse(result);\nlog.info(\"Response: \" + data.status);"
+  },
+  {
+    "id": "pattern-daily-reminder",
+    "title": "Pattern：Daily workflow 寄逾期提醒",
+    "category": "patterns",
+    "tags": ["pattern", "daily", "reminder", "email", "loop"],
+    "code": "var query = db.getAPIQuery(\"/invoices/1\");\nvar today = new Date();\nvar todayStr = today.getFullYear() + \"/\" + (today.getMonth() + 1) + \"/\" + today.getDate();\nquery.addFilter(1000005, \"<\", todayStr);\nquery.addFilter(1000006, \"=\", \"未付款\");\nvar results = query.getAPIResultsFull();\nwhile (results.hasNext()) {\n  var entry = results.next();\n  var email = entry.getFieldValue(1000002);\n  mailer.sendMail(email, \"逾期提醒\", \"<p>您有未付款項目。</p>\");\n}"
+  },
+  {
+    "id": "pattern-inventory",
+    "title": "Pattern：庫存扣減",
+    "category": "patterns",
+    "tags": ["pattern", "inventory", "stock", "update"],
+    "code": "var entry = param.getUpdatedEntry();\nvar productId = entry.getFieldValue(1000010);\nvar qty = parseInt(entry.getFieldValue(1000011));\n\nvar invQuery = db.getAPIQuery(\"/inventory/1\");\ninvQuery.addFilter(1000001, \"=\", productId);\nvar invEntry = invQuery.getAPIResult();\nif (invEntry != null) {\n  var stock = parseInt(invEntry.getFieldValue(1000002));\n  invEntry.setFieldValue(1000002, (stock - qty).toString());\n  invEntry.save();\n}"
+  },
+  {
+    "id": "pattern-pagination",
+    "title": "Pattern：分頁取得所有記錄",
+    "category": "patterns",
+    "tags": ["pattern", "pagination", "all", "loop"],
+    "code": "var PAGE_SIZE = 1000;\nvar offset = 0;\nvar processed = 0;\nwhile (true) {\n  var query = db.getAPIQuery(\"/path/1\");\n  query.setLimitSize(PAGE_SIZE);\n  query.setLimitFrom(offset);\n  var results = query.getAPIResultsFull();\n  var count = 0;\n  while (results.hasNext()) {\n    var entry = results.next();\n    // 處理記錄\n    count++;\n  }\n  processed += count;\n  if (count < PAGE_SIZE) break;\n  offset += PAGE_SIZE;\n}"
+  },
+  {
+    "id": "pattern-approval-auto",
+    "title": "Pattern：自動建立簽核流程",
+    "category": "patterns",
+    "tags": ["pattern", "approval", "create", "auto"],
+    "code": "var entry = param.getUpdatedEntry();\nvar amount = parseFloat(entry.getFieldValue(1000003));\nvar signers = [];\nsigners.push({ stepIndex: 0, approver: \"manager@company.com\", stepName: \"主管\" });\nif (amount > 50000) {\n  signers.push({ stepIndex: 1, approver: \"director@company.com\", stepName: \"總監\" });\n}\napproval.create(JSON.stringify(signers));"
+  },
+  {
+    "id": "pattern-copy-record",
+    "title": "Pattern：複製記錄（entryCopier）",
+    "category": "patterns",
+    "tags": ["pattern", "copy", "copier", "entryCopier"],
+    "code": "var result = db.entryCopier(JSON.stringify({\n  \"THIS_PATH\": \"/source-form/1\",\n  \"THIS_NODEID\": nodeId,\n  \"NEW_PATH\": \"/target-form/1\",\n  \"CHECK_MUST_FIELDS\": false,\n  \"CHECK_VALIDATION_FIELDS\": false\n}), response);\nif (result) return result;"
+  },
+  {
+    "id": "pattern-es5-array",
+    "title": "ES5 注意：Java 陣列轉 JS 陣列",
+    "category": "patterns",
+    "tags": ["es5", "array", "java", "nashorn", "join", "map"],
+    "code": "// Java 陣列不支援 join/map，需先轉換\nvar values = entry.getFieldValues(1000001);\nvar ary = [];\nfor (var i = 0; i < values.length; i++) {\n  ary.push(values[i]);\n}\nvar str = ary.join(\",\"); // 現在可以用"
+  }
+]
