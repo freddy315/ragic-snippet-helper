@@ -56,7 +56,7 @@ Click **Code → Download ZIP** on this page, or clone the repo:
 點擊本頁右上角 **Code → Download ZIP**，或 clone：
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ragic-snippet-helper.git
+git clone https://github.com/freddy315/ragic-snippet-helper
 ```
 
 **2. Open extensions page / 開啟擴充套件頁面**
